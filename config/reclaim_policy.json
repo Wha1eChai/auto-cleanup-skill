@@ -1,0 +1,48 @@
+{
+  "safe_assets_reclaimable_immediately": true,
+  "current_process_protection": true,
+  "keep_latest_groups": 1,
+  "preset_name": "conservative",
+  "category_retention_days": {
+    "session": 30,
+    "project_memory": 30,
+    "browser_profile": 14,
+    "cache": 7,
+    "logs": 7,
+    "git_artifact": 30
+  },
+  "include_path_patterns": [],
+  "exclude_path_patterns": [],
+  "tool_overrides": [
+    {
+      "tool": "vscode",
+      "category": "browser_profile",
+      "retention_days": 14,
+      "protect_if_process_running": true
+    },
+    {
+      "tool": "claude",
+      "category": "project_memory",
+      "retention_days": 30,
+      "protect_if_process_running": true
+    },
+    {
+      "tool": "codex",
+      "category": "session",
+      "retention_days": 30,
+      "protect_if_process_running": true
+    },
+    {
+      "tool": "rustup",
+      "category": "cache",
+      "retention_days": 0,
+      "protect_if_process_running": false
+    },
+    {
+      "tool": "vortex",
+      "category": "cache",
+      "retention_days": 0,
+      "protect_if_process_running": false
+    }
+  ]
+}

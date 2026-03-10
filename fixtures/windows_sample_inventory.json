@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-09T12:00:00Z",
+    "host_os": "windows",
+    "version": "0.1.0"
+  },
+  "settings": {
+    "include_git_artifacts": true,
+    "include_extension_duplicates": true,
+    "top_n": 10
+  },
+  "records": [
+    {
+      "tool": "vscode",
+      "category": "browser_profile",
+      "risk": "caution",
+      "path": "C:\\Users\\user\\AppData\\Roaming\\Code\\WebStorage",
+      "exists": true,
+      "kind": "directory",
+      "size_bytes": 1562290176,
+      "notes": "web storage state",
+      "source_rule": "\\\\appdata\\\\roaming\\\\code\\\\webstorage($|\\\\)",
+      "parent_tool": null,
+      "version": null,
+      "duplicate_group": null,
+      "git_owner_type": null,
+      "last_modified": "2026-03-09T10:00:00Z",
+      "children_count": 240
+    },
+    {
+      "tool": "claude",
+      "category": "project_memory",
+      "risk": "caution",
+      "path": "C:\\Users\\user\\.claude\\projects",
+      "exists": true,
+      "kind": "directory",
+      "size_bytes": 546533376,
+      "notes": "Claude project memory",
+      "source_rule": "\\\\.claude\\\\projects($|\\\\)",
+      "parent_tool": null,
+      "version": null,
+      "duplicate_group": null,
+      "git_owner_type": null,
+      "last_modified": "2026-03-09T10:00:00Z",
+      "children_count": 92
+    },
+    {
+      "tool": "deepv",
+      "category": "git_artifact",
+      "risk": "caution",
+      "path": "C:\\Users\\user\\.deepv\\history\\abc123\\.git",
+      "exists": true,
+      "kind": "directory",
+      "size_bytes": 66584576,
+      "notes": "tool-owned git metadata snapshot",
+      "source_rule": "tool_owned_git",
+      "parent_tool": "deepv",
+      "version": null,
+      "duplicate_group": null,
+      "git_owner_type": "tool_owned",
+      "last_modified": "2026-03-09T10:00:00Z",
+      "children_count": 24
+    },
+    {
+      "tool": "vscode",
+      "category": "extension_package",
+      "risk": "safe",
+      "path": "C:\\Users\\user\\.vscode\\extensions\\anthropic.claude-code-2.1.70-win32-x64",
+      "exists": true,
+      "kind": "directory",
+      "size_bytes": 310378496,
+      "notes": "older duplicate VS Code extension version",
+      "source_rule": "extension_duplicate",
+      "parent_tool": "vscode",
+      "version": "2.1.70-win32-x64",
+      "duplicate_group": "anthropic.claude-code",
+      "git_owner_type": null,
+      "last_modified": "2026-03-09T10:00:00Z",
+      "children_count": 812
+    }
+  ],
+  "totals_by_tool": [
+    {
+      "name": "vscode",
+      "total_size_bytes": 1872668672,
+      "record_count": 2
+    },
+    {
+      "name": "claude",
+      "total_size_bytes": 546533376,
+      "record_count": 1
+    },
+    {
+      "name": "deepv",
+      "total_size_bytes": 66584576,
+      "record_count": 1
+    }
+  ],
+  "totals_by_category": [
+    {
+      "name": "browser_profile",
+      "total_size_bytes": 1562290176,
+      "record_count": 1
+    },
+    {
+      "name": "project_memory",
+      "total_size_bytes": 546533376,
+      "record_count": 1
+    },
+    {
+      "name": "extension_package",
+      "total_size_bytes": 310378496,
+      "record_count": 1
+    },
+    {
+      "name": "git_artifact",
+      "total_size_bytes": 66584576,
+      "record_count": 1
+    }
+  ],
+  "totals_by_risk": [
+    {
+      "name": "caution",
+      "total_size_bytes": 2175458128,
+      "record_count": 3
+    },
+    {
+      "name": "safe",
+      "total_size_bytes": 310378496,
+      "record_count": 1
+    }
+  ],
+  "warnings": []
+}

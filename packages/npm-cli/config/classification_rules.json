@@ -1,0 +1,178 @@
+{
+  "rules": [
+    {
+      "pattern": "\\\\.claude\\\\debug($|\\\\)",
+      "category": "logs",
+      "risk": "safe",
+      "notes": "debug logs"
+    },
+    {
+      "pattern": "\\\\.claude\\\\telemetry($|\\\\)",
+      "category": "logs",
+      "risk": "safe",
+      "notes": "telemetry events"
+    },
+    {
+      "pattern": "\\\\.claude\\\\projects($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "project-scoped memory"
+    },
+    {
+      "pattern": "\\\\.claude\\\\sessions($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "Claude sessions"
+    },
+    {
+      "pattern": "\\\\.claude\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Claude cache"
+    },
+    {
+      "pattern": "\\\\.claude\\\\file-history($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "Claude file history"
+    },
+    {
+      "pattern": "\\\\.claude\\\\plugins($|\\\\)",
+      "category": "project_memory",
+      "risk": "preserve",
+      "notes": "plugin marketplace state"
+    },
+    {
+      "pattern": "\\\\.codex\\\\sessions($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "Codex sessions"
+    },
+    {
+      "pattern": "\\\\.codex\\\\archived_sessions($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "Codex archived sessions"
+    },
+    {
+      "pattern": "\\\\.codex\\\\log($|\\\\)",
+      "category": "logs",
+      "risk": "safe",
+      "notes": "Codex logs"
+    },
+    {
+      "pattern": "\\\\.codex\\\\tmp($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Codex temp cache"
+    },
+    {
+      "pattern": "\\\\.deepv\\\\history($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "history snapshots"
+    },
+    {
+      "pattern": "\\\\.deepv\\\\tmp($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "temporary snapshots"
+    },
+    {
+      "pattern": "\\\\.deepv\\\\marketplace($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "marketplace cache"
+    },
+    {
+      "pattern": "\\\\.gemini\\\\antigravity-browser-profile($|\\\\)",
+      "category": "browser_profile",
+      "risk": "caution",
+      "notes": "browser profile data"
+    },
+    {
+      "pattern": "\\\\.gemini\\\\antigravity($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "Gemini conversations and recordings"
+    },
+    {
+      "pattern": "\\\\.ccs\\\\cliproxy($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "CLI proxy cache"
+    },
+    {
+      "pattern": "\\\\.ccs\\\\shared($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "shared state"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\code\\\\cachedextensionvsixs($|\\\\)",
+      "category": "extension_package",
+      "risk": "safe",
+      "notes": "extension package cache"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\code\\\\webstorage($|\\\\)",
+      "category": "browser_profile",
+      "risk": "caution",
+      "notes": "web storage state"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\code\\\\user\\\\workspacestorage($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "workspace state"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\code\\\\user\\\\globalstorage($|\\\\)",
+      "category": "project_memory",
+      "risk": "caution",
+      "notes": "global extension state"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\code\\\\logs($|\\\\)",
+      "category": "logs",
+      "risk": "safe",
+      "notes": "VS Code logs"
+    },
+    {
+      "pattern": "\\\\.vscode\\\\extensions($|\\\\)",
+      "category": "extension_package",
+      "risk": "caution",
+      "notes": "installed extensions"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\trae\\\\modulardata\\\\ai-agent\\\\snapshot($|\\\\)",
+      "category": "session",
+      "risk": "caution",
+      "notes": "Trae snapshots"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\trae($|\\\\)",
+      "category": "cache",
+      "risk": "caution",
+      "notes": "Trae state"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\my-claude-code-desk($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "desktop cache"
+    },
+    {
+      "pattern": "\\\\appdata\\\\local\\\\com\\.ccswitch\\.desktop($|\\\\)",
+      "category": "browser_profile",
+      "risk": "caution",
+      "notes": "embedded browser profile"
+    },
+    {
+      "pattern": "\\\\.git($|\\\\)",
+      "category": "git_artifact",
+      "risk": "caution",
+      "notes": "tool-owned git metadata"
+    }
+  ]
+}

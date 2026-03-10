@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-09T12:00:00Z",
+    "host_os": "windows",
+    "version": "0.1.0"
+  },
+  "records": [
+    {
+      "family": "Code",
+      "process_name": "Code",
+      "pid": "22276",
+      "working_set_bytes": 510656512,
+      "private_memory_bytes": 935329792
+    },
+    {
+      "family": "Codex",
+      "process_name": "Codex",
+      "pid": "65496",
+      "working_set_bytes": 365743308,
+      "private_memory_bytes": 569083166
+    },
+    {
+      "family": "claude",
+      "process_name": "claude",
+      "pid": "18016",
+      "working_set_bytes": 335544320,
+      "private_memory_bytes": 2362232013
+    }
+  ],
+  "totals_by_family": [
+    {
+      "family": "Code",
+      "process_count": 23,
+      "total_working_set_bytes": 2856153250,
+      "total_private_memory_bytes": 5068061409
+    },
+    {
+      "family": "Codex",
+      "process_count": 15,
+      "total_working_set_bytes": 1342177280,
+      "total_private_memory_bytes": 1782579200
+    },
+    {
+      "family": "claude",
+      "process_count": 10,
+      "total_working_set_bytes": 977105059,
+      "total_private_memory_bytes": 3747350000
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "tool_paths": [
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\projects",
+      "notes": "Claude project memory"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\sessions",
+      "notes": "Claude session history"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\debug",
+      "notes": "Claude debug logs"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\telemetry",
+      "notes": "Claude telemetry"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\cache",
+      "notes": "Claude cache"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\file-history",
+      "notes": "Claude file history"
+    },
+    {
+      "tool": "claude",
+      "path": "%USERPROFILE%\\.claude\\plugins",
+      "notes": "Claude plugin marketplace data",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "codex",
+      "path": "%USERPROFILE%\\.codex\\sessions",
+      "notes": "Codex session history"
+    },
+    {
+      "tool": "codex",
+      "path": "%USERPROFILE%\\.codex\\archived_sessions",
+      "notes": "Codex archived sessions"
+    },
+    {
+      "tool": "codex",
+      "path": "%USERPROFILE%\\.codex\\log",
+      "notes": "Codex logs"
+    },
+    {
+      "tool": "codex",
+      "path": "%USERPROFILE%\\.codex\\tmp",
+      "notes": "Codex temp cache"
+    },
+    {
+      "tool": "deepv",
+      "path": "%USERPROFILE%\\.deepv\\history",
+      "notes": "DeepV history snapshots",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "deepv",
+      "path": "%USERPROFILE%\\.deepv\\tmp",
+      "notes": "DeepV temp workspace snapshots",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "deepv",
+      "path": "%USERPROFILE%\\.deepv\\marketplace",
+      "notes": "DeepV marketplace data",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "gemini",
+      "path": "%USERPROFILE%\\.gemini\\antigravity",
+      "notes": "Gemini conversations and browser recordings"
+    },
+    {
+      "tool": "gemini",
+      "path": "%USERPROFILE%\\.gemini\\antigravity-browser-profile",
+      "notes": "Gemini browser profile"
+    },
+    {
+      "tool": "ccs",
+      "path": "%USERPROFILE%\\.ccs\\shared",
+      "notes": "CCSwitch shared state",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "ccs",
+      "path": "%USERPROFILE%\\.ccs\\cliproxy",
+      "notes": "CCSwitch CLI proxy cache"
+    },
+    {
+      "tool": "vscode",
+      "path": "%APPDATA%\\Code\\WebStorage",
+      "notes": "VS Code web storage"
+    },
+    {
+      "tool": "vscode",
+      "path": "%APPDATA%\\Code\\CachedExtensionVSIXs",
+      "notes": "VS Code extension package cache"
+    },
+    {
+      "tool": "vscode",
+      "path": "%APPDATA%\\Code\\User\\workspaceStorage",
+      "notes": "VS Code workspace storage"
+    },
+    {
+      "tool": "vscode",
+      "path": "%APPDATA%\\Code\\User\\globalStorage",
+      "notes": "VS Code global storage",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "vscode",
+      "path": "%APPDATA%\\Code\\logs",
+      "notes": "VS Code logs"
+    },
+    {
+      "tool": "vscode",
+      "path": "%USERPROFILE%\\.vscode\\extensions",
+      "notes": "VS Code extensions root"
+    },
+    {
+      "tool": "trae",
+      "path": "%APPDATA%\\Trae\\ModularData\\ai-agent\\snapshot",
+      "notes": "Trae agent snapshots",
+      "scan_git_artifacts": true
+    },
+    {
+      "tool": "claude_desk",
+      "path": "%APPDATA%\\my-claude-code-desk",
+      "notes": "Claude desktop cache"
+    },
+    {
+      "tool": "ccswitch_desktop",
+      "path": "%LOCALAPPDATA%\\com.ccswitch.desktop",
+      "notes": "CCSwitch desktop WebView cache"
+    }
+  ]
+}

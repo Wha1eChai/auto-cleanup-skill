@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Hygiene"
+  short_description: "Scan agent artifacts and draft cleanup plans."
+  default_prompt: "Use $agent-hygiene to scan local agent assets and prepare a confirmed cleanup plan."

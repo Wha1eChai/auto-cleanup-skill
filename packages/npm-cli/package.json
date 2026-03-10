@@ -1,0 +1,23 @@
+{
+  "name": "@agent-hygiene/cli",
+  "version": "0.1.0",
+  "description": "npm wrapper for the agent-hygiene native CLI",
+  "license": "MIT",
+  "bin": {
+    "agent-hygiene": "bin/agent-hygiene.cjs"
+  },
+  "files": [
+    "bin",
+    "config",
+    "vendor",
+    "README.md"
+  ],
+  "scripts": {
+    "pretest": "powershell -ExecutionPolicy Bypass -File ../../scripts/sync-npm-binary.ps1",
+    "prepack": "powershell -ExecutionPolicy Bypass -File ../../scripts/sync-npm-binary.ps1",
+    "test": "node ./test/wrapper.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

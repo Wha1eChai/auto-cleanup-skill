@@ -1,0 +1,6 @@
+/target
+/out
+/packages/npm-cli/*.tgz
+/packages/npm-cli/vendor/win32-x64/agent-hygiene.exe
+/packages/npm-cli/node_modules
+/refrence/
