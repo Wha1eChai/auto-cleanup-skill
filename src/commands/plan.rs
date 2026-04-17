@@ -1,11 +1,12 @@
 use std::fs;
 
-use anyhow::Result;
+use anyhow::{Result, ensure};
 
 use crate::OutputFormat;
 use crate::PlanArgs;
 use crate::config::load_reclaim_policy;
-use crate::inventory::{InventoryRecord, ScanOutput, human_size};
+use crate::drive_audit::DriveAuditOutput;
+use crate::inventory::{InventoryRecord, ScanOutput, ScanSettings, human_size, make_scan_output};
 use crate::output::{SCHEMA_VERSION, write_output};
 use crate::planner::{CleanupPlan, ReclaimSummaryRow, build_cleanup_plan};
 use crate::process_snapshot::ProcessSnapshot;
@@ -31,7 +32,23 @@ struct CleanupPlanSummary {
 }
 
 pub fn run(args: PlanArgs) -> Result<()> {
-    let inventory: ScanOutput = serde_json::from_str(&fs::read_to_string(&args.inventory)?)?;
+    ensure!(
+        args.inventory.is_some() || args.drive_audit.is_some(),
+        "at least one of --inventory or --drive-audit must be provided"
+    );
+
+    let scan_output = match &args.inventory {
+        Some(path) => Some(serde_json::from_str::<ScanOutput>(
+            &fs::read_to_string(path)?,
+        )?),
+        None => None,
+    };
+    let drive_output = match &args.drive_audit {
+        Some(path) => Some(serde_json::from_str::<DriveAuditOutput>(
+            &fs::read_to_string(path)?,
+        )?),
+        None => None,
+    };
     let processes = match &args.processes {
         Some(path) => Some(serde_json::from_str::<ProcessSnapshot>(
             &fs::read_to_string(path)?,
@@ -40,6 +57,7 @@ pub fn run(args: PlanArgs) -> Result<()> {
     };
     let policy = load_reclaim_policy(&args.policy)?;
 
+    let inventory = merge_inputs(scan_output, drive_output);
     let plan = build_cleanup_plan(&inventory, processes.as_ref(), &policy);
     let content = match args.format {
         OutputFormat::Json => serde_json::to_string_pretty(&plan)?,
@@ -53,6 +71,74 @@ pub fn run(args: PlanArgs) -> Result<()> {
     }
 
     Ok(())
+}
+
+fn merge_inputs(
+    scan_output: Option<ScanOutput>,
+    drive_output: Option<DriveAuditOutput>,
+) -> ScanOutput {
+    let mut records = Vec::new();
+    let mut warnings = Vec::new();
+
+    if let Some(scan) = &scan_output {
+        records.extend(scan.records.clone());
+        warnings.extend(scan.warnings.clone());
+    }
+
+    if let Some(drive) = &drive_output {
+        records.extend(drive_candidates_to_records(drive));
+        warnings.extend(drive.warnings.clone());
+    }
+
+    if let Some(scan) = scan_output {
+        make_scan_output(scan.settings, records, warnings)
+    } else {
+        make_scan_output(
+            ScanSettings {
+                include_git_artifacts: false,
+                include_extension_duplicates: false,
+                top_n: 20,
+            },
+            records,
+            warnings,
+        )
+    }
+}
+
+fn drive_candidates_to_records(drive: &DriveAuditOutput) -> Vec<InventoryRecord> {
+    drive
+        .candidate_paths
+        .iter()
+        .map(|candidate| InventoryRecord {
+            tool: format!("drive_audit:{}", candidate.rule_id),
+            category: candidate.category,
+            risk: candidate.risk,
+            path: candidate.path.clone(),
+            exists: true,
+            kind: "directory".to_string(),
+            size_bytes: candidate.size_bytes,
+            notes: Some(candidate.rationale.clone()),
+            source_rule: Some(candidate.rule_id.clone()),
+            parent_tool: None,
+            version: None,
+            duplicate_group: None,
+            git_owner_type: None,
+            last_modified: None,
+            children_count: candidate.file_count,
+            scanned_size_bytes: Some(candidate.size_bytes),
+            reclaimable_size_bytes: None,
+            retention_status: None,
+            reclaimability: None,
+            reclaim_reason: None,
+            retention_reason: None,
+            is_container: Some(false),
+            is_counted_in_parent: Some(false),
+            dedupe_group: None,
+            recommended_action: Some(candidate.recommended_action),
+            shell_delete_hint: None,
+            shell_review_hint: None,
+        })
+        .collect()
 }
 
 fn make_summary(plan: &CleanupPlan) -> CleanupPlanSummary {

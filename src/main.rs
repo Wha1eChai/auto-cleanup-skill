@@ -1,5 +1,6 @@
 mod commands;
 mod config;
+mod drive_audit;
 mod extensions;
 mod git_artifacts;
 mod inventory;
@@ -31,6 +32,8 @@ enum Command {
     Report(ReportArgs),
     Plan(PlanArgs),
     Doctor(DoctorArgs),
+    Clean(CleanArgs),
+    Drive(DriveArgs),
 }
 
 #[derive(Args, Debug)]
@@ -82,7 +85,9 @@ pub struct DoctorArgs {
 #[derive(Args, Debug)]
 pub struct PlanArgs {
     #[arg(long)]
-    inventory: PathBuf,
+    inventory: Option<PathBuf>,
+    #[arg(long)]
+    drive_audit: Option<PathBuf>,
     #[arg(long)]
     processes: Option<PathBuf>,
     #[arg(long, default_value = "config\\reclaim_policy.json")]
@@ -93,6 +98,34 @@ pub struct PlanArgs {
     output: Option<PathBuf>,
     #[arg(long)]
     markdown: Option<PathBuf>,
+}
+
+#[derive(Args, Debug)]
+pub struct CleanArgs {
+    #[arg(long)]
+    plan: PathBuf,
+    #[arg(long)]
+    include_review_path: Vec<PathBuf>,
+    #[arg(long, value_enum, default_value_t = OutputFormat::Json)]
+    format: OutputFormat,
+    #[arg(long)]
+    output: Option<PathBuf>,
+    #[arg(long)]
+    dry_run: bool,
+}
+
+#[derive(Args, Debug)]
+pub struct DriveArgs {
+    #[arg(long)]
+    root: PathBuf,
+    #[arg(long, default_value_t = 20)]
+    top_n: usize,
+    #[arg(long, default_value_t = 2)]
+    hotspot_depth: usize,
+    #[arg(long, value_enum, default_value_t = OutputFormat::Json)]
+    format: OutputFormat,
+    #[arg(long)]
+    output: Option<PathBuf>,
 }
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq, ValueEnum)]
@@ -110,5 +143,7 @@ fn main() -> Result<()> {
         Command::Report(args) => commands::report::run(args),
         Command::Plan(args) => commands::plan::run(args),
         Command::Doctor(args) => commands::doctor::run(args),
+        Command::Clean(args) => commands::clean::run(args),
+        Command::Drive(args) => commands::drive::run(args),
     }
 }

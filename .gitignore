@@ -1,6 +1,28 @@
+# Rust build artifacts
 /target
+
+# CLI output / run artifacts
 /out
+
+# npm packaging artifacts
 /packages/npm-cli/*.tgz
 /packages/npm-cli/vendor/win32-x64/agent-hygiene.exe
 /packages/npm-cli/node_modules
+
+# Reference materials (local only)
 /refrence/
+
+# Cargo.lock is committed for binary crates (intentional)
+
+# Editor / OS artifacts
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.iml

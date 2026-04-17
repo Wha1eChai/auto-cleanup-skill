@@ -153,12 +153,6 @@ fn initialize_planning_fields(records: &mut [InventoryRecord]) {
         record
             .recommended_action
             .get_or_insert(RecommendedAction::Preserve);
-        if record.shell_delete_hint.is_none() {
-            record.shell_delete_hint = None;
-        }
-        if record.shell_review_hint.is_none() {
-            record.shell_review_hint = None;
-        }
         record.is_container.get_or_insert(false);
         record.is_counted_in_parent.get_or_insert(false);
     }

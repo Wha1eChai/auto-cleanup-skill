@@ -1,0 +1,26 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Rust sources
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+
+# Config and fixtures
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+# JavaScript
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+
+# Binary
+*.exe binary
+*.tgz binary
