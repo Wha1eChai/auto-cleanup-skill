@@ -268,7 +268,7 @@ fn clear_readonly(path: &Path) -> Result<()> {
 
 fn render_markdown(output: &CleanOutput) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Clean".to_string());
+    lines.push("# Auto Cleanup Execution".to_string());
     lines.push(String::new());
     lines.push(format!("- Plan: `{}`", output.plan_path));
     lines.push(format!("- Dry run: `{}`", output.dry_run));

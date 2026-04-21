@@ -29,7 +29,7 @@ pub fn run(args: ReportArgs) -> Result<()> {
 
 pub fn render_report(inventory: &ScanOutput, processes: Option<&ProcessSnapshot>) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Report".to_string());
+    lines.push("# Auto Cleanup Report".to_string());
     lines.push(String::new());
     lines.push(format!(
         "Generated at `{}` on `{}`.",
@@ -245,7 +245,7 @@ mod tests {
             warnings: vec![],
         };
         let markdown = render_report(&output, None);
-        assert!(markdown.contains("# Agent Hygiene Report"));
+        assert!(markdown.contains("# Auto Cleanup Report"));
         assert!(markdown.contains("## Suggested Actions By Risk"));
     }
 }

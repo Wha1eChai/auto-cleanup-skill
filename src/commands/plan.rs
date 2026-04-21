@@ -180,7 +180,7 @@ fn to_summary_item(record: &InventoryRecord) -> PlanSummaryItem {
 
 pub fn render_plan_report(plan: &CleanupPlan) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Cleanup Plan".to_string());
+    lines.push("# Auto Cleanup Plan".to_string());
     lines.push(String::new());
     lines.push(format!(
         "Generated at `{}` with conservative retention-aware planning.",

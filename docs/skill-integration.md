@@ -1,6 +1,6 @@
 # Skill Integration
 
-`agent-hygiene` is a Rust CLI toolkit designed to be consumed by AI agents for fast filesystem analysis, cleanup planning, and safe execution.
+`auto-cleanup-skill` ships the `acs` Rust CLI designed to be consumed by AI agents for fast filesystem analysis, cleanup planning, and safe execution.
 
 ## Two Input Tracks
 
@@ -9,10 +9,10 @@
 Pre-configured paths for agent/tool artifacts.
 
 ```powershell
-agent-hygiene doctor --format summary
-agent-hygiene scan --format json --output inventory.json
-agent-hygiene processes --format json --output processes.json
-agent-hygiene plan --inventory inventory.json --processes processes.json --output plan.json
+acs doctor --format summary
+acs scan --format json --output inventory.json
+acs processes --format json --output processes.json
+acs plan --inventory inventory.json --processes processes.json --output plan.json
 ```
 
 ### Track B: Disk Audit (drive pipeline)
@@ -20,14 +20,14 @@ agent-hygiene plan --inventory inventory.json --processes processes.json --outpu
 Walk arbitrary directories to discover space hogs.
 
 ```powershell
-agent-hygiene drive --root D:\ --format json --output drive-audit.json
-agent-hygiene plan --drive-audit drive-audit.json --output plan.json
+acs drive --root D:\ --format json --output drive-audit.json
+acs plan --drive-audit drive-audit.json --output plan.json
 ```
 
 ### Combined
 
 ```powershell
-agent-hygiene plan --inventory inventory.json --drive-audit drive-audit.json --output plan.json
+acs plan --inventory inventory.json --drive-audit drive-audit.json --output plan.json
 ```
 
 ## Fast Decision-Making
@@ -35,16 +35,16 @@ agent-hygiene plan --inventory inventory.json --drive-audit drive-audit.json --o
 Use `--format summary` for lightweight output suitable for agent routing:
 
 ```powershell
-agent-hygiene drive --root %USERPROFILE% --format summary
-agent-hygiene plan --drive-audit drive-audit.json --format summary
+acs drive --root %USERPROFILE% --format summary
+acs plan --drive-audit drive-audit.json --format summary
 ```
 
 ## Cleanup Execution
 
 ```powershell
-agent-hygiene clean --plan plan.json --dry-run --output preview.json
-agent-hygiene clean --plan plan.json --output result.json
-agent-hygiene clean --plan plan.json --include-review-path "C:\confirmed\path" --output result.json
+acs clean --plan plan.json --dry-run --output preview.json
+acs clean --plan plan.json --output result.json
+acs clean --plan plan.json --include-review-path "C:\confirmed\path" --output result.json
 ```
 
 ## Agent Responsibilities

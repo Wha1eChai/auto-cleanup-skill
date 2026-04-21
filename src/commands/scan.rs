@@ -86,7 +86,7 @@ pub fn run(args: ScanArgs) -> Result<()> {
 
 fn render_markdown(output: &crate::inventory::ScanOutput) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Scan".to_string());
+    lines.push("# Auto Cleanup Scan".to_string());
     lines.push(String::new());
     lines.push(format!("- Schema version: `{}`", output.schema_version));
     lines.push(format!("- Record count: `{}`", output.records.len()));

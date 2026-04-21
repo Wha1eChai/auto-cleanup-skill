@@ -70,7 +70,7 @@ pub fn run(args: DoctorArgs) -> Result<()> {
 
 fn render_markdown(output: &DoctorOutput) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Doctor".to_string());
+    lines.push("# Auto Cleanup Doctor".to_string());
     lines.push(String::new());
     lines.push(format!("- Schema version: `{}`", output.schema_version));
     lines.push(format!("- Config dir: `{}`", output.config_dir));

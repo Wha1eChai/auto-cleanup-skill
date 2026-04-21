@@ -29,7 +29,7 @@ pub fn run(args: ProcessesArgs) -> Result<()> {
 
 fn render_markdown(snapshot: &crate::process_snapshot::ProcessSnapshot) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Processes".to_string());
+    lines.push("# Auto Cleanup Processes".to_string());
     lines.push(String::new());
     lines.push(format!("- Schema version: `{}`", snapshot.schema_version));
     lines.push(String::new());

@@ -39,7 +39,7 @@ fn doctor_succeeds_with_missing_paths() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command.arg("doctor").arg("--config-dir").arg(&config_dir);
     command.assert().success();
 }
@@ -87,7 +87,7 @@ fn scan_tolerates_partial_paths() {
     .unwrap();
 
     let output_path = temp.path().join("inventory.json");
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("scan")
         .arg("--config-dir")
@@ -144,7 +144,7 @@ fn plan_succeeds_with_missing_processes() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("plan")
         .arg("--inventory")
@@ -187,7 +187,7 @@ fn doctor_json_includes_schema_version() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("doctor")
         .arg("--config-dir")
@@ -207,7 +207,7 @@ fn processes_json_includes_schema_version() {
     let temp = tempdir().unwrap();
     let output_path = temp.path().join("processes.json");
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("processes")
         .arg("--format")
@@ -252,7 +252,7 @@ fn scan_summary_emits_compact_json() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("scan")
         .arg("--config-dir")
@@ -274,7 +274,7 @@ fn processes_summary_emits_compact_json() {
     let temp = tempdir().unwrap();
     let output_path = temp.path().join("processes-summary.json");
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("processes")
         .arg("--format")
@@ -313,7 +313,7 @@ fn doctor_summary_emits_compact_json() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("doctor")
         .arg("--config-dir")
@@ -371,7 +371,7 @@ fn plan_summary_emits_compact_json() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("plan")
         .arg("--inventory")
@@ -392,13 +392,21 @@ fn plan_summary_emits_compact_json() {
 
 #[test]
 fn cli_help_does_not_expose_delete_or_cleanup_commands() {
-    let result = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    let result = Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("--help")
         .output()
         .unwrap();
     let stdout = String::from_utf8(result.stdout).unwrap();
-    assert!(!stdout.contains(" delete"));
-    assert!(!stdout.contains(" cleanup"));
+    // Guard against accidentally adding `delete` or `cleanup` as subcommands.
+    // Clap formats subcommands with leading whitespace, e.g. "  delete   ...".
+    // Check for that specific pattern, not loose substrings (which would match
+    // the CLI's "about" text).
+    for line in stdout.lines() {
+        let trimmed = line.trim_start();
+        let first_word = trimmed.split_whitespace().next().unwrap_or("");
+        assert_ne!(first_word, "delete", "`delete` must not be a subcommand");
+        assert_ne!(first_word, "cleanup", "`cleanup` must not be a subcommand");
+    }
 }
 
 #[test]
@@ -485,7 +493,7 @@ fn clean_deletes_safe_candidates_only() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("clean")
         .arg("--plan")
@@ -583,7 +591,7 @@ fn clean_can_include_review_candidate_by_path() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("clean")
         .arg("--plan")
@@ -608,7 +616,7 @@ fn drive_summary_emits_top_level_and_candidates() {
     )
     .unwrap();
 
-    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"));
+    let mut command = Command::new(assert_cmd::cargo::cargo_bin!("acs"));
     command
         .arg("drive")
         .arg("--root")
@@ -644,7 +652,7 @@ fn plan_accepts_drive_audit_input() {
     )
     .unwrap();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("drive")
         .arg("--root")
         .arg(&root)
@@ -655,7 +663,7 @@ fn plan_accepts_drive_audit_input() {
         .assert()
         .success();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("plan")
         .arg("--drive-audit")
         .arg(&drive_output_path)
@@ -702,7 +710,7 @@ fn plan_merges_scan_and_drive_audit() {
     )
     .unwrap();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("scan")
         .arg("--config-dir")
         .arg(&config_dir)
@@ -721,7 +729,7 @@ fn plan_merges_scan_and_drive_audit() {
     )
     .unwrap();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("drive")
         .arg("--root")
         .arg(&drive_root)
@@ -732,7 +740,7 @@ fn plan_merges_scan_and_drive_audit() {
         .assert()
         .success();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("plan")
         .arg("--inventory")
         .arg(&inventory_path)
@@ -763,7 +771,7 @@ fn drive_to_plan_to_clean_full_pipeline() {
     fs::write(cache_dir.join("v.json"), vec![0_u8; 64]).unwrap();
     fs::write(cache_dir.join("README.md"), vec![0_u8; 32]).unwrap();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("drive")
         .arg("--root")
         .arg(&root)
@@ -774,7 +782,7 @@ fn drive_to_plan_to_clean_full_pipeline() {
         .assert()
         .success();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("plan")
         .arg("--drive-audit")
         .arg(&drive_path)
@@ -785,7 +793,7 @@ fn drive_to_plan_to_clean_full_pipeline() {
         .assert()
         .success();
 
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("clean")
         .arg("--plan")
         .arg(&plan_path)
@@ -801,7 +809,7 @@ fn drive_to_plan_to_clean_full_pipeline() {
 
 #[test]
 fn plan_requires_at_least_one_input() {
-    Command::new(assert_cmd::cargo::cargo_bin!("agent-hygiene"))
+    Command::new(assert_cmd::cargo::cargo_bin!("acs"))
         .arg("plan")
         .arg("--policy")
         .arg("config/reclaim_policy.json")

@@ -16,9 +16,9 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "agent-hygiene",
+    name = "acs",
     version,
-    about = "Windows-first agent asset scanner"
+    about = "auto-cleanup-skill: fast filesystem audit and cleanup planner for AI agents"
 )]
 struct Cli {
     #[command(subcommand)]

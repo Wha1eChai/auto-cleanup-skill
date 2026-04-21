@@ -141,6 +141,159 @@
       "tool": "ccswitch_desktop",
       "path": "%LOCALAPPDATA%\\com.ccswitch.desktop",
       "notes": "CCSwitch desktop WebView cache"
+    },
+
+    {
+      "tool": "cherrystudio",
+      "path": "%USERPROFILE%\\.cherrystudio",
+      "notes": "Cherry Studio AI tool data"
+    },
+    {
+      "tool": "gemini",
+      "path": "%USERPROFILE%\\.antigravity",
+      "notes": "Gemini Antigravity standalone data"
+    },
+
+    {
+      "tool": "npm",
+      "path": "%LOCALAPPDATA%\\npm-cache",
+      "notes": "npm download cache (npm cache clean --force)"
+    },
+    {
+      "tool": "pnpm",
+      "path": "%LOCALAPPDATA%\\pnpm-cache",
+      "notes": "pnpm content-addressable store cache"
+    },
+    {
+      "tool": "pnpm",
+      "path": "%LOCALAPPDATA%\\pnpm\\store",
+      "notes": "pnpm global store"
+    },
+    {
+      "tool": "gradle",
+      "path": "%USERPROFILE%\\.gradle\\caches",
+      "notes": "Gradle build caches"
+    },
+    {
+      "tool": "gradle",
+      "path": "%USERPROFILE%\\.gradle\\wrapper\\dists",
+      "notes": "Gradle wrapper distributions"
+    },
+    {
+      "tool": "cargo",
+      "path": "%USERPROFILE%\\.cargo\\registry\\cache",
+      "notes": "Cargo crate download cache"
+    },
+    {
+      "tool": "cargo",
+      "path": "%USERPROFILE%\\.cargo\\registry\\src",
+      "notes": "Cargo extracted crate sources"
+    },
+    {
+      "tool": "rustup",
+      "path": "%USERPROFILE%\\.rustup\\toolchains",
+      "notes": "Rust toolchain installs"
+    },
+    {
+      "tool": "bun",
+      "path": "%USERPROFILE%\\.bun\\install\\cache",
+      "notes": "Bun install cache"
+    },
+    {
+      "tool": "uv",
+      "path": "%APPDATA%\\uv",
+      "notes": "Python uv package cache"
+    },
+    {
+      "tool": "go",
+      "path": "%USERPROFILE%\\go\\pkg\\mod",
+      "notes": "Go module cache (go clean -modcache)"
+    },
+    {
+      "tool": "pip",
+      "path": "%LOCALAPPDATA%\\pip\\cache",
+      "notes": "pip download cache"
+    },
+    {
+      "tool": "system",
+      "path": "%USERPROFILE%\\.cache",
+      "notes": "General user cache directory"
+    },
+    {
+      "tool": "system",
+      "path": "%TEMP%",
+      "notes": "Windows temporary files"
+    },
+
+    {
+      "tool": "douyin",
+      "path": "%APPDATA%\\douyin\\Cache",
+      "notes": "Douyin (抖音) browser cache"
+    },
+    {
+      "tool": "douyin",
+      "path": "%APPDATA%\\douyin\\Code Cache",
+      "notes": "Douyin code cache"
+    },
+    {
+      "tool": "douyin",
+      "path": "%APPDATA%\\douyin\\GPUCache",
+      "notes": "Douyin GPU cache"
+    },
+    {
+      "tool": "lark",
+      "path": "%APPDATA%\\LarkShell\\sdk_storage",
+      "notes": "Lark (飞书) SDK cache"
+    },
+    {
+      "tool": "tencent",
+      "path": "%APPDATA%\\Tencent\\Logs",
+      "notes": "Tencent general logs"
+    },
+    {
+      "tool": "tdapp",
+      "path": "%APPDATA%\\TDAppDesktop\\Cache",
+      "notes": "TDAppDesktop (腾讯文档) cache"
+    },
+    {
+      "tool": "kugou",
+      "path": "%APPDATA%\\KuGou8\\AppStore",
+      "notes": "KuGou AppStore cache"
+    },
+    {
+      "tool": "kugou",
+      "path": "%APPDATA%\\KuGou8\\OfflinePackage",
+      "notes": "KuGou offline packages"
+    },
+    {
+      "tool": "netease",
+      "path": "%LOCALAPPDATA%\\NetEase\\CloudMusic\\Cache",
+      "notes": "NetEase CloudMusic playback cache"
+    },
+    {
+      "tool": "system",
+      "path": "%LOCALAPPDATA%\\app_shell_cache_6383",
+      "notes": "Stale Electron app shell cache"
+    },
+    {
+      "tool": "vortex",
+      "path": "%USERPROFILE%\\.config\\com.vortex.helper",
+      "notes": "Vortex Mod Manager data"
+    },
+    {
+      "tool": "jianyingpro",
+      "path": "%LOCALAPPDATA%\\JianyingPro\\User Data\\Cache",
+      "notes": "JianyingPro (剪映) browser cache"
+    },
+    {
+      "tool": "jianyingpro",
+      "path": "%LOCALAPPDATA%\\JianyingPro\\User Data\\Code Cache",
+      "notes": "JianyingPro code cache"
+    },
+    {
+      "tool": "jianyingpro",
+      "path": "%LOCALAPPDATA%\\JianyingPro\\User Data\\GPUCache",
+      "notes": "JianyingPro GPU cache"
     }
   ]
 }

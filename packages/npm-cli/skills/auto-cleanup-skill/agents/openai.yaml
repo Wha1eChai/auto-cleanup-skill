@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Cleanup Skill"
+  short_description: "Scan filesystem and agent artifacts, then draft a safe cleanup plan."
+  default_prompt: "Use $auto-cleanup-skill to scan local assets and prepare a confirmed cleanup plan."

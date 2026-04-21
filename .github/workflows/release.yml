@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    name: Build and Release (Windows x64)
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Run tests
+        run: cargo test --release
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Sync npm package assets
+        shell: pwsh
+        run: ./scripts/sync-npm-binary.ps1
+
+      - name: npm wrapper tests
+        working-directory: packages/npm-cli
+        run: node ./test/wrapper.test.mjs
+
+      - name: Pack tarball
+        working-directory: packages/npm-cli
+        shell: pwsh
+        run: |
+          npm pack
+          Get-ChildItem *.tgz | ForEach-Object { Write-Host "packed: $($_.Name)" }
+
+      - name: Collect release artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Copy-Item target\release\acs.exe artifacts\acs.exe
+          Copy-Item packages\npm-cli\*.tgz artifacts\
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/acs.exe
+            artifacts/*.tgz
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+
+      - name: Publish to npm
+        # Only publishes when the NPM_TOKEN secret is set. To disable npm publish,
+        # simply do not configure the NPM_TOKEN repository secret.
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        working-directory: packages/npm-cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const wrapper = path.join(__dirname, "..", "bin", "agent-hygiene.cjs");
+const wrapper = path.join(__dirname, "..", "bin", "acs.cjs");
 const packageRoot = path.join(__dirname, "..");
 const packagedConfigDir = path.join(packageRoot, "config");
 const packagedPolicyPath = path.join(packagedConfigDir, "reclaim_policy.json");
@@ -23,7 +23,7 @@ function run(args, options = {}) {
 test("wrapper shows help", () => {
   const result = run(["--help"]);
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /Windows-first agent asset scanner/);
+  assert.match(result.stdout, /auto-cleanup-skill/);
 });
 
 test("wrapper preserves non-zero exit code", () => {
@@ -37,7 +37,7 @@ test("packaged config is present", () => {
 });
 
 test("doctor works in an empty directory without manual config", () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hygiene-empty-"));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "acs-empty-"));
   const result = run(["doctor", "--format", "summary"], { cwd });
   assert.equal(result.status, 0);
   const payload = JSON.parse(result.stdout);
@@ -46,7 +46,7 @@ test("doctor works in an empty directory without manual config", () => {
 });
 
 test("explicit config-dir override wins over injected default", () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hygiene-override-"));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "acs-override-"));
   const configDir = path.join(cwd, "config");
   fs.mkdirSync(configDir, { recursive: true });
   fs.writeFileSync(
@@ -68,7 +68,7 @@ test("explicit config-dir override wins over injected default", () => {
 });
 
 test("scan works in an empty directory without manual config", () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hygiene-scan-"));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "acs-scan-"));
   const result = run(["scan", "--format", "summary"], { cwd });
   assert.equal(result.status, 0);
   const payload = JSON.parse(result.stdout);
@@ -77,7 +77,7 @@ test("scan works in an empty directory without manual config", () => {
 });
 
 test("plan works in an empty directory with packaged defaults", () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hygiene-plan-"));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "acs-plan-"));
   const inventoryPath = path.join(cwd, "inventory.json");
   const processesPath = path.join(cwd, "processes.json");
 
@@ -99,7 +99,7 @@ test("plan works in an empty directory with packaged defaults", () => {
 });
 
 test("explicit policy override wins over injected default", () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hygiene-policy-"));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "acs-policy-"));
   const inventoryPath = path.join(cwd, "inventory.json");
   const policyPath = path.join(cwd, "reclaim_policy.json");
 

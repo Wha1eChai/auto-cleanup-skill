@@ -1,11 +1,11 @@
 ---
-name: agent-hygiene
-description: Use when the user asks about disk space, storage cleanup, agent artifact management, or gives vague instructions about freeing space. Provides fast Rust-powered filesystem scanning, cleanup planning, and safe execution through the `agent-hygiene` CLI.
+name: auto-cleanup-skill
+description: Use when the user asks about disk space, storage cleanup, agent artifact management, or gives vague instructions about freeing space. Provides fast Rust-powered filesystem scanning, cleanup planning, and safe execution through the `acs` CLI.
 ---
 
-# Agent Hygiene
+# auto-cleanup-skill
 
-A Rust CLI toolkit for discovering disk space usage, planning cleanup, and executing safe deletions. Designed to be called by AI agents as a fast alternative to native shell commands for filesystem analysis.
+A Rust CLI toolkit for discovering disk space usage, planning cleanup, and executing safe deletions. Designed to be called by AI agents as a fast alternative to native shell commands for filesystem analysis. The binary is named `acs` (short for auto-cleanup-skill).
 
 ## Commands
 
@@ -47,17 +47,17 @@ For targeted cleanup of agent/tool artifacts using pre-configured path lists.
 
 ```powershell
 # 1. Pre-flight check (optional but recommended on first run)
-agent-hygiene doctor --format summary
+acs doctor --format summary
 
 # 2. Inventory known paths
-agent-hygiene scan --format json --output inventory.json
+acs scan --format json --output inventory.json
 
 # 3. Snapshot running processes (recommended)
-agent-hygiene processes --format json --output processes.json
+acs processes --format json --output processes.json
 
 # 4. Generate cleanup plan
-agent-hygiene plan --inventory inventory.json --processes processes.json --format summary
-agent-hygiene plan --inventory inventory.json --processes processes.json --output plan.json
+acs plan --inventory inventory.json --processes processes.json --format summary
+acs plan --inventory inventory.json --processes processes.json --output plan.json
 ```
 
 ## Track B: Disk-Wide Audit
@@ -66,13 +66,13 @@ For discovering space usage on arbitrary directories. The agent can use this aut
 
 ```powershell
 # 1. Fast discovery scan
-agent-hygiene drive --root D:\ --format summary
+acs drive --root D:\ --format summary
 
 # 2. Full audit with candidates
-agent-hygiene drive --root D:\ --format json --output drive-audit.json
+acs drive --root D:\ --format json --output drive-audit.json
 
 # 3. Feed into plan (the bridge)
-agent-hygiene plan --drive-audit drive-audit.json --output plan.json
+acs plan --drive-audit drive-audit.json --output plan.json
 ```
 
 ## Combined: Scan + Drive
@@ -80,7 +80,7 @@ agent-hygiene plan --drive-audit drive-audit.json --output plan.json
 When both agent-specific and general disk cleanup are needed:
 
 ```powershell
-agent-hygiene plan --inventory inventory.json --drive-audit drive-audit.json --output plan.json
+acs plan --inventory inventory.json --drive-audit drive-audit.json --output plan.json
 ```
 
 Records from both sources are merged. The same policy (retention windows, process protection) applies uniformly.
@@ -91,13 +91,13 @@ After generating a plan:
 
 ```powershell
 # Dry run first (no actual deletions)
-agent-hygiene clean --plan plan.json --dry-run --output clean-preview.json
+acs clean --plan plan.json --dry-run --output clean-preview.json
 
 # Execute safe candidates only
-agent-hygiene clean --plan plan.json --output clean-result.json
+acs clean --plan plan.json --output clean-result.json
 
 # Include specific review candidates after user confirmation
-agent-hygiene clean --plan plan.json --include-review-path "C:\path\to\confirmed" --output clean-result.json
+acs clean --plan plan.json --include-review-path "C:\path\to\confirmed" --output clean-result.json
 ```
 
 ## Choosing --format

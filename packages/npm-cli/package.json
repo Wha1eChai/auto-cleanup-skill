@@ -1,15 +1,16 @@
 {
-  "name": "@agent-hygiene/cli",
+  "name": "auto-cleanup-skill",
   "version": "0.1.0",
-  "description": "npm wrapper for the agent-hygiene native CLI",
+  "description": "Fast filesystem audit and cleanup planner for AI coding agents. Bundles the acs CLI and an agent skill (SKILL.md) consumable by Claude Code, Codex, and compatible agents.",
   "license": "MIT",
   "bin": {
-    "agent-hygiene": "bin/agent-hygiene.cjs"
+    "acs": "bin/acs.cjs"
   },
   "files": [
     "bin",
     "config",
     "vendor",
+    "skills",
     "README.md"
   ],
   "scripts": {
@@ -17,6 +18,15 @@
     "prepack": "powershell -ExecutionPolicy Bypass -File ../../scripts/sync-npm-binary.ps1",
     "test": "node ./test/wrapper.test.mjs"
   },
+  "keywords": [
+    "cleanup",
+    "disk-space",
+    "agent",
+    "skill",
+    "claude-code",
+    "codex",
+    "windows"
+  ],
   "engines": {
     "node": ">=18"
   }

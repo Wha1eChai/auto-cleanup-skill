@@ -173,6 +173,189 @@
       "category": "git_artifact",
       "risk": "caution",
       "notes": "tool-owned git metadata"
+    },
+
+    {
+      "pattern": "\\\\.cherrystudio($|\\\\)",
+      "category": "cache",
+      "risk": "caution",
+      "notes": "Cherry Studio AI data"
+    },
+    {
+      "pattern": "\\\\.antigravity($|\\\\)",
+      "category": "cache",
+      "risk": "caution",
+      "notes": "Gemini Antigravity standalone"
+    },
+
+    {
+      "pattern": "\\\\npm-cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "npm download cache"
+    },
+    {
+      "pattern": "\\\\pnpm-cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "pnpm cache"
+    },
+    {
+      "pattern": "\\\\pnpm\\\\store($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "pnpm global store"
+    },
+    {
+      "pattern": "\\\\.gradle\\\\caches($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Gradle build caches"
+    },
+    {
+      "pattern": "\\\\.gradle\\\\wrapper\\\\dists($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Gradle wrapper distributions"
+    },
+    {
+      "pattern": "\\\\.cargo\\\\registry\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Cargo crate cache"
+    },
+    {
+      "pattern": "\\\\.cargo\\\\registry\\\\src($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Cargo extracted sources"
+    },
+    {
+      "pattern": "\\\\.rustup\\\\toolchains($|\\\\)",
+      "category": "cache",
+      "risk": "caution",
+      "notes": "Rust toolchains (keep active)"
+    },
+    {
+      "pattern": "\\\\.bun\\\\install\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Bun install cache"
+    },
+    {
+      "pattern": "\\\\appdata\\\\roaming\\\\uv($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Python uv cache"
+    },
+    {
+      "pattern": "\\\\go\\\\pkg\\\\mod($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Go module cache"
+    },
+    {
+      "pattern": "\\\\pip\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "pip download cache"
+    },
+    {
+      "pattern": "\\\\.cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "General user cache"
+    },
+    {
+      "pattern": "\\\\appdata\\\\local\\\\temp($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Windows temp files"
+    },
+
+    {
+      "pattern": "\\\\douyin\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Douyin browser cache"
+    },
+    {
+      "pattern": "\\\\douyin\\\\code cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Douyin code cache"
+    },
+    {
+      "pattern": "\\\\douyin\\\\gpucache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Douyin GPU cache"
+    },
+    {
+      "pattern": "\\\\larkshell\\\\sdk_storage($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Lark SDK cache"
+    },
+    {
+      "pattern": "\\\\tencent\\\\logs($|\\\\)",
+      "category": "logs",
+      "risk": "safe",
+      "notes": "Tencent general logs"
+    },
+    {
+      "pattern": "\\\\tdappdesktop\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "TDAppDesktop cache"
+    },
+    {
+      "pattern": "\\\\kugou8\\\\appstore($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "KuGou AppStore cache"
+    },
+    {
+      "pattern": "\\\\kugou8\\\\offlinepackage($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "KuGou offline packages"
+    },
+    {
+      "pattern": "\\\\netease\\\\cloudmusic\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "NetEase CloudMusic cache"
+    },
+    {
+      "pattern": "\\\\app_shell_cache_\\d+($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "Stale Electron app shell cache"
+    },
+    {
+      "pattern": "\\\\com\\.vortex\\.helper($|\\\\)",
+      "category": "cache",
+      "risk": "caution",
+      "notes": "Vortex Mod Manager data"
+    },
+    {
+      "pattern": "\\\\jianyingpro\\\\user data\\\\cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "JianyingPro browser cache"
+    },
+    {
+      "pattern": "\\\\jianyingpro\\\\user data\\\\code cache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "JianyingPro code cache"
+    },
+    {
+      "pattern": "\\\\jianyingpro\\\\user data\\\\gpucache($|\\\\)",
+      "category": "cache",
+      "risk": "safe",
+      "notes": "JianyingPro GPU cache"
     }
   ]
 }

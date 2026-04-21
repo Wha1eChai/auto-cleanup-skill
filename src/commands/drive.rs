@@ -45,7 +45,7 @@ fn render_summary(output: &DriveAuditOutput) -> DriveSummary {
 
 fn render_markdown(output: &DriveAuditOutput) -> String {
     let mut lines = Vec::new();
-    lines.push("# Agent Hygiene Drive Audit".to_string());
+    lines.push("# Auto Cleanup Drive Audit".to_string());
     lines.push(String::new());
     lines.push(format!("- Root: `{}`", output.root));
     lines.push(format!("- Total scanned size: {}", human_size(output.total_scanned_bytes)));

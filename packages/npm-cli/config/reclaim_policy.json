@@ -7,7 +7,8 @@
     "session": 30,
     "project_memory": 30,
     "browser_profile": 14,
-    "cache": 14,
+    "cache": 7,
+    "logs": 7,
     "git_artifact": 30
   },
   "include_path_patterns": [],
@@ -30,6 +31,18 @@
       "category": "session",
       "retention_days": 30,
       "protect_if_process_running": true
+    },
+    {
+      "tool": "rustup",
+      "category": "cache",
+      "retention_days": 0,
+      "protect_if_process_running": false
+    },
+    {
+      "tool": "vortex",
+      "category": "cache",
+      "retention_days": 0,
+      "protect_if_process_running": false
     }
   ]
 }

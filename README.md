@@ -1,186 +1,85 @@
-# agent-hygiene
+# auto-cleanup-skill
 
-`agent-hygiene` is a Windows-first Rust CLI for analyzing local coding-agent assets. It scans session stores, caches, extension packages, browser profiles, and tool-owned Git metadata, then produces JSON and Markdown reports. The Rust binary is an analysis engine only: it does not delete or mutate user data.
+Fast Rust-powered filesystem audit and cleanup planner for AI coding agents.
 
-## Scope
+Ships as an npm package that bundles:
 
-- Backend-first Rust CLI
-- Windows-first path coverage
-- No UI, no local service, no cleanup executor
-- Config-driven path discovery and classification
-- npm wrapper for distribution into Node/agent ecosystems
-- skill-oriented planning outputs for confirmed cleanup workflows
+- **`acs` CLI** — native Rust binary that scans, plans, and (optionally) executes cleanup
+- **`SKILL.md`** — agent skill definition consumable by Claude Code, Codex, and any Agent Skills–compatible tool
+
+The CLI discovers and plans. Destructive execution goes through `acs clean`, which takes a user-confirmed plan as input. Confirmation is the calling agent's responsibility — the bundled skill spells out the expected workflow.
+
+## Install (end user)
+
+```powershell
+npm install -g auto-cleanup-skill
+acs install-skill                       # register the skill for Claude Code + Codex
+```
+
+Currently supports **Windows x64**.
+
+Restart your agent after `install-skill` so it discovers the new skill.
+
+## Quick usage
+
+```powershell
+# Quick reconnaissance of a drive
+acs drive --root D:\ --format summary
+
+# Full known-path + disk-wide pipeline
+acs scan --format json --output inventory.json
+acs drive --root D:\ --format json --output drive-audit.json
+acs plan --inventory inventory.json --drive-audit drive-audit.json --output plan.json
+
+# Execute (safe candidates only by default)
+acs clean --plan plan.json --dry-run
+acs clean --plan plan.json --output result.json
+```
+
+See [skills/auto-cleanup-skill/SKILL.md](skills/auto-cleanup-skill/SKILL.md) for the full agent workflow and decision tree.
 
 ## Commands
 
+| Command | Purpose |
+| --- | --- |
+| `doctor` | Validate packaged config and check configured path reachability |
+| `scan` | Inventory known agent/tool paths |
+| `processes` | Snapshot running agent processes and RAM usage |
+| `drive` | Walk arbitrary directory trees using heuristic rules |
+| `plan` | Generate cleanup plan from `scan` and/or `drive` output |
+| `report` | Render markdown report from scan output |
+| `clean` | Execute deletion from a plan (safe candidates automatic, review candidates opt-in) |
+
+## Output formats
+
+Every command supports `--format json` (pipeline input), `--format summary` (~1–3 KB, for agent routing), and `--format markdown` (human presentation). `plan --format summary` is the recommended agent decision surface.
+
+## Build (contributors)
+
 ```powershell
-cargo run -- scan --format json --config-dir config --output out\inventory.json
-cargo run -- processes --format json --output out\processes.json
-cargo run -- report --format markdown --inventory out\inventory.json --processes out\processes.json --output out\report.md
-cargo run -- plan --format json --inventory out\inventory.json --processes out\processes.json --policy config\reclaim_policy.json --output out\cleanup-plan.json --markdown out\cleanup-plan.md
-cargo run -- plan --format summary --inventory out\inventory.json --processes out\processes.json --policy config\reclaim_policy.json
-cargo run -- doctor --format json --config-dir config
+cargo build --release
+cargo test
+
+# Sync the built binary into the npm package
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-npm-binary.ps1
+
+# Pack a local tarball for distribution to friends
+npm --prefix .\packages\npm-cli pack
+# → packages/npm-cli/auto-cleanup-skill-*.tgz
 ```
 
-## Product Boundary
-
-- Rust binary = analysis and cleanup planning engine
-- npm package = distribution wrapper around the native binary
-- skill = orchestration layer that asks the user to confirm before shell deletion
-
-The CLI recommends and describes cleanup candidates. Agents or users execute deletion after confirmation outside the Rust binary.
-
-## Output Formats
-
-- `scan`: `json`, `markdown`, `summary`
-- `processes`: `json`, `markdown`, `summary`
-- `doctor`: `json`, `markdown`, `summary`
-- `plan`: `json`, `markdown`, `summary`
-- `report`: `markdown`
-
-All machine-readable JSON payloads include a top-level `schema_version`. Current version:
+## Project layout
 
 ```text
-2026-03-09.v1
+src/                          # Rust CLI source
+config/                       # packaged scan rules + reclaim policy
+skills/auto-cleanup-skill/    # agent skill definition (shared across Claude Code / Codex)
+packages/npm-cli/             # npm wrapper package (bundles binary + config + skill)
+scripts/                      # build and sync scripts
+tests/                        # Rust integration tests
+fixtures/                     # deterministic sample inputs
 ```
 
-## Covered Asset Families
+## License
 
-- `%USERPROFILE%\.claude`
-- `%USERPROFILE%\.codex`
-- `%USERPROFILE%\.deepv`
-- `%USERPROFILE%\.gemini`
-- `%USERPROFILE%\.ccs`
-- `%APPDATA%\Code`
-- `%USERPROFILE%\.vscode\extensions`
-- `%APPDATA%\Trae`
-- `%APPDATA%\my-claude-code-desk`
-- `%LOCALAPPDATA%\com.ccswitch.desktop`
-
-## Output Model
-
-Inventory records use this shape:
-
-```json
-{
-  "tool": "claude",
-  "category": "logs",
-  "risk": "safe",
-  "path": "C:\\Users\\40527\\.claude\\debug",
-  "exists": true,
-  "kind": "directory",
-  "size_bytes": 162345678,
-  "notes": "debug logs"
-}
-```
-
-Additional optional fields include `source_rule`, `parent_tool`, `version`, `duplicate_group`, `git_owner_type`, `last_modified`, and `children_count`.
-
-Planning-enriched records can also include:
-
-- `scanned_size_bytes`
-- `reclaimable_size_bytes`
-- `retention_status`
-- `reclaimability`
-- `reclaim_reason`
-- `retention_reason`
-- `is_container`
-- `is_counted_in_parent`
-- `dedupe_group`
-- `recommended_action`
-
-`recommended_action` has exactly three values:
-
-- `delete_candidate`
-- `review_candidate`
-- `preserve`
-
-Planning outputs also expose:
-
-- `safe_candidates`
-- `review_candidates`
-- `blocked`
-
-Candidate records may include advisory shell fields:
-
-- `shell_delete_hint`
-- `shell_review_hint`
-
-## Cleanup Planning
-
-The `plan` command adds a retention-aware reclaimability layer on top of raw scan output.
-
-- `safe_reclaim_bytes`: assets that are immediately reclaimable
-- `policy_reclaim_bytes`: safe assets plus expired caution assets after retention rules are applied
-
-Current/active and recent assets are protected by default through:
-
-- `config/reclaim_policy.json`
-- optional process snapshots from the `processes` command
-- `last_modified` recency heuristics
-
-## Skill-Friendly Summary Flow
-
-Recommended command sequence for an AI skill or local agent:
-
-```powershell
-cargo run -- scan --format json --config-dir config --output out\inventory.json
-cargo run -- processes --format json --output out\processes.json
-cargo run -- plan --format summary --inventory out\inventory.json --processes out\processes.json --policy config\reclaim_policy.json
-```
-
-`plan --format summary` emits compact JSON with:
-
-- `schema_version`
-- `generated_at`
-- `safe_reclaim_bytes`
-- `policy_reclaim_bytes`
-- `top_candidates`
-- `top_protected`
-- `warning_count`
-
-For full cleanup planning, use `plan --format json`, which also includes `safe_candidates`, `review_candidates`, and `blocked`.
-
-## Fixture-Based Examples
-
-The repository fixtures can be used as deterministic inputs for documentation and downstream wrappers:
-
-```powershell
-cargo run -- plan --format json --inventory fixtures\windows_sample_inventory.json --processes fixtures\windows_sample_processes.json --policy config\reclaim_policy.json
-cargo run -- plan --format summary --inventory fixtures\windows_sample_inventory.json --processes fixtures\windows_sample_processes.json --policy config\reclaim_policy.json
-cargo run -- report --format markdown --inventory fixtures\windows_sample_inventory.json --processes fixtures\windows_sample_processes.json
-```
-
-## npm Wrapper
-
-The npm wrapper lives in [packages/npm-cli](/D:/coding/programs/agent-hygiene/packages/npm-cli) and exposes the same `agent-hygiene` command.
-
-Build and sync the native binary into the package:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-npm-binary.ps1
-```
-
-Run the wrapper directly from the package:
-
-```powershell
-node .\packages\npm-cli\bin\agent-hygiene.cjs --help
-node .\packages\npm-cli\bin\agent-hygiene.cjs plan --format summary --inventory out\inventory.json --processes out\processes.json --policy config\reclaim_policy.json
-```
-
-For npm-installed usage in a fresh directory, packaged defaults are injected automatically for `scan`, `doctor`, and `plan` when you do not pass `--config-dir` or `--policy`.
-
-Empty-directory example after install:
-
-```powershell
-agent-hygiene doctor --format summary
-agent-hygiene scan --format summary
-agent-hygiene processes --format json --output processes.json
-agent-hygiene plan --format summary --inventory inventory.json --processes processes.json
-```
-
-Run package tests:
-
-```powershell
-npm --prefix .\packages\npm-cli test
-```
+MIT.
