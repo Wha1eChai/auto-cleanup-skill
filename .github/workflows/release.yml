@@ -64,10 +64,22 @@ jobs:
           draft: false
           prerelease: false
 
+      - name: Check for NPM_TOKEN
+        id: npm_token_check
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        shell: bash
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish to npm
-        # Only publishes when the NPM_TOKEN secret is set. To disable npm publish,
-        # simply do not configure the NPM_TOKEN repository secret.
-        if: ${{ secrets.NPM_TOKEN != '' }}
+        # Only publishes when the NPM_TOKEN secret is configured.
+        # To disable npm publish, do not set the NPM_TOKEN repository secret.
+        if: steps.npm_token_check.outputs.has_token == 'true'
         working-directory: packages/npm-cli
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
