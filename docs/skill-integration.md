@@ -1,5 +1,7 @@
 # Skill Integration
 
+**English** | [简体中文](./skill-integration.zh-CN.md)
+
 `auto-cleanup-skill` ships the `acs` Rust CLI designed to be consumed by AI agents for fast filesystem analysis, cleanup planning, and safe execution.
 
 ## Two Input Tracks

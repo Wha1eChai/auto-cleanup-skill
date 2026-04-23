@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)
 
+**English** | [简体中文](./README.zh-CN.md)
+
 Fast Rust-powered filesystem audit and cleanup planner for AI coding agents.
 
 Ships as an npm package that bundles:
