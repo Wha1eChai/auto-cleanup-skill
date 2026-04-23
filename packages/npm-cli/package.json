@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Fast filesystem audit and cleanup planner for AI coding agents. Bundles the acs CLI and an agent skill (SKILL.md) consumable by Claude Code, Codex, and compatible agents.",
   "license": "MIT",
+  "author": "WhaleChai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wha1eChai/auto-cleanup-skill.git"
+  },
+  "homepage": "https://github.com/Wha1eChai/auto-cleanup-skill#readme",
+  "bugs": {
+    "url": "https://github.com/Wha1eChai/auto-cleanup-skill/issues"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
   "bin": {
     "acs": "bin/acs.cjs"
   },

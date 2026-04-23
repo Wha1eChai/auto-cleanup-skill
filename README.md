@@ -1,5 +1,9 @@
 # auto-cleanup-skill
 
+[![CI](https://github.com/Wha1eChai/auto-cleanup-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Wha1eChai/auto-cleanup-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)
+
 Fast Rust-powered filesystem audit and cleanup planner for AI coding agents.
 
 Ships as an npm package that bundles:
@@ -9,16 +13,29 @@ Ships as an npm package that bundles:
 
 The CLI discovers and plans. Destructive execution goes through `acs clean`, which takes a user-confirmed plan as input. Confirmation is the calling agent's responsibility — the bundled skill spells out the expected workflow.
 
-## Install (end user)
+## Install
+
+> **Current status**: pre-release. The package is not yet published to the npm registry. Install from a GitHub Release tarball.
+
+### Option 1 — from a GitHub Release (recommended today)
 
 ```powershell
-npm install -g auto-cleanup-skill
+# Download the latest auto-cleanup-skill-<version>.tgz from
+#   https://github.com/Wha1eChai/auto-cleanup-skill/releases
+npm install -g .\auto-cleanup-skill-<version>.tgz
 acs install-skill                       # register the skill for Claude Code + Codex
 ```
 
-Currently supports **Windows x64**.
+### Option 2 — when npm publish goes live
 
-Restart your agent after `install-skill` so it discovers the new skill.
+```powershell
+npm install -g auto-cleanup-skill
+acs install-skill
+```
+
+Currently supports **Windows x64** only. See [Platform support](#platform-support).
+
+Restart your AI agent after `install-skill` so it discovers the new skill.
 
 ## Quick usage
 
@@ -80,6 +97,20 @@ tests/                        # Rust integration tests
 fixtures/                     # deterministic sample inputs
 ```
 
+## Platform support
+
+| Platform | Status |
+| --- | --- |
+| Windows x64 | Supported |
+| Linux x64 / arm64 | Not yet — path rules and config are Windows-specific. Tracked for future work. |
+| macOS | Not yet |
+
+The core Rust code is mostly portable; the current blockers are `path_rules::normalize_path` forcing `\` separators, `%VAR%`-only env expansion, and Windows-shaped `config/*.json`. Contributions welcome.
+
+## Contributing
+
+Issues, bug reports, and PRs are welcome at [github.com/Wha1eChai/auto-cleanup-skill/issues](https://github.com/Wha1eChai/auto-cleanup-skill/issues).
+
 ## License
 
-MIT.
+[MIT](./LICENSE)
